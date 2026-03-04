@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-anki-nativo",
+  "name": "Anki Nativo",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Un sistema Anki integrado con soporte para Oclusión de Imágenes y programación SM-2.",
+  "author": "Hans",
+  "authorUrl": "https://github.com/Hans-701",
+  "isDesktopOnly": false
+}

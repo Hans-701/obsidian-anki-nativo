@@ -1,0 +1,383 @@
+/* Contenedor principal centrado */
+.anki-study-view .view-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: var(--background-secondary);
+}
+
+/* La Flashcard */
+.anki-card-area {
+    background-color: var(--background-primary);
+    width: 100%;
+    max-width: 600px;
+    min-height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+    font-size: 1.2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 30px;
+    border: 1px solid var(--background-modifier-border);
+}
+
+/* Pregunta y Respuesta */
+.anki-front {
+    font-weight: bold;
+    color: var(--text-normal);
+}
+
+.anki-card-area hr {
+    margin: 20px 0;
+    border-color: var(--background-modifier-border);
+}
+
+.anki-back {
+    color: var(--text-normal);
+}
+
+/* Contenedor de Botones de Calificación */
+.anki-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Botones con los colores de Anki */
+.anki-buttons button {
+    flex: 1;
+    padding: 15px 10px;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.anki-buttons button:hover { opacity: 0.8; }
+
+.btn-otra-vez { background-color: #d9534f !important; } /* Rojo */
+.btn-difícil   { background-color: #8e8e8e !important; } /* Gris */
+.btn-bien      { background-color: #5cb85c !important; } /* Verde */
+.btn-fácil     { background-color: #5bc0de !important; } /* Azul */
+
+/* Posicionamiento para las imágenes y las oclusiones */
+.occlusion-container {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.occlusion-img {
+    display: block;
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+/* El clásico recuadro de oclusión */
+.occlusion-box {
+    position: absolute;
+    background-color: #ffeebb; /* Amarillo clarito */
+    border: 2px solid #ccaa00; /* Borde amarillo oscuro */
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.occlusion-box:hover {
+    filter: brightness(1.1);
+    cursor: pointer;
+}
+
+/* FASE 7: La caja que toca adivinar hoy */
+.occlusion-target {
+    background-color: #ff7b7b !important; /* Rojo claro */
+    border-color: #d9534f !important; /* Borde rojo oscuro */
+    z-index: 10;
+}
+
+.anki-btn-flip {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+/* Estilos para el modal de edición de oclusión */
+.occlusion-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.occlusion-input-area input {
+    flex: 1;
+    padding: 8px;
+    font-size: 1.1em;
+}
+
+.occlusion-editor-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.occlusion-editor-container canvas {
+    border: 2px dashed var(--background-modifier-border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    max-width: 100%; /* Para que no se desborde del modal */
+    cursor: crosshair;
+    background-color: var(--background-secondary);
+}
+
+/* Estilos para Texto Anidado (Cloze) */
+.anki-cloze {
+    color: #2b82d9;
+    font-weight: bold;
+    background-color: rgba(43, 130, 217, 0.1);
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+/* Estilos para Texto Anidado (Protegiendo el LaTeX de Obsidian) */
+.anki-front mark {
+    color: #2b82d9;
+    font-weight: bold;
+    background-color: rgba(43, 130, 217, 0.1);
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+.anki-back mark {
+    color: #2b82d9;
+    font-weight: bold;
+    background-color: rgba(43, 130, 217, 0.2);
+    padding: 0 6px;
+    border-radius: 4px;
+    border-bottom: 2px solid #2b82d9;
+}
+
+/* ========================
+   HOME Y MAZOS (ALINEACIÓN PERFECTA)
+======================== */
+.anki-home-wrapper, .anki-study-wrapper {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto; /* CENTRA TODA LA INTERFAZ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.anki-home-title {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.anki-deck-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--background-primary);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.anki-deck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.anki-deck-row:hover:not(.anki-deck-header) {
+    background-color: var(--background-modifier-hover);
+}
+
+.anki-deck-header {
+    font-weight: bold;
+    cursor: default;
+    background-color: var(--background-secondary);
+    border-bottom: 2px solid var(--background-modifier-border-hover);
+}
+
+/* Árbol y flechitas */
+.anki-deck-name { 
+    flex: 1; 
+    font-size: 1.1em; 
+    color: var(--text-normal);
+    display: flex;
+    align-items: center;
+}
+
+.anki-deck-toggle {
+    display: inline-block;
+    width: 24px;
+    color: var(--text-muted);
+    font-size: 0.85em;
+    text-align: center;
+}
+
+.anki-deck-toggle:hover { color: var(--text-normal); }
+.anki-deck-toggle-empty { display: inline-block; width: 24px; }
+
+/* Cuentas numéricas (Ancho fijo para alinear perfecto) */
+.anki-deck-counts { 
+    display: flex; 
+}
+
+.count-col {
+    width: 75px; /* ANCHO FIJO PARA ALINEAR CON EL TITULO */
+    text-align: center;
+    font-size: 1.05em;
+}
+
+.count-header { font-size: 0.85em; opacity: 0.7; }
+.count-new { color: #2b82d9; font-weight: bold; }
+.count-learn { color: #d9534f; font-weight: bold; }
+.count-review { color: #5cb85c; font-weight: bold; }
+.count-zero { color: var(--text-muted); opacity: 0.3; font-weight: normal; }
+
+/* ========================
+   BARRA SUPERIOR Y PROGRESO
+======================== */
+.anki-study-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 15px;
+}
+
+.anki-btn-back {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.anki-btn-back svg {
+    transition: transform 0.2s;
+}
+
+.anki-btn-back:hover { color: var(--text-normal); }
+.anki-btn-back:hover svg {
+    transform: translateX(-3px);
+    color: var(--text-accent);
+}
+
+.anki-deck-title { color: var(--text-muted); }
+.anki-topbar-spacer { width: 90px; }
+
+.anki-progress-bg {
+    width: 100%;
+    max-width: 600px;
+    height: 8px;
+    background-color: var(--background-modifier-border);
+    border-radius: 4px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.anki-progress-fill {
+    height: 100%;
+    background-color: #5bc0de;
+    transition: width 0.3s ease-out;
+}
+
+/* ========================
+   SOLO EL FIX DE IMÁGENES
+======================== */
+.occlusion-viewport {
+    width: 100%;
+    max-height: calc(100vh - 250px);
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden; border-radius: 6px;
+}
+
+.occlusion-img-fit {
+    display: block; max-width: 100%;
+    max-height: calc(100vh - 250px);
+    object-fit: contain; border-radius: 6px;
+}
+/* ========================
+   FASE 8: ESTADÍSTICAS Y CABECERA HOME
+======================== */
+.anki-home-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+.anki-header-spacer { width: 120px; }
+
+.anki-stats-area {
+    background-color: var(--background-primary);
+    width: 100%; max-width: 600px;
+    border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px; text-align: center;
+    border: 1px solid var(--background-modifier-border);
+}
+
+.anki-stats-bar-container {
+    display: flex;
+    width: 100%;
+    height: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 20px 0;
+    background-color: var(--background-modifier-border);
+}
+
+.stats-bar { 
+    height: 100%; 
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85em;
+    overflow: hidden;
+}
+.bg-green { background-color: #5cb85c; }
+.bg-red { background-color: #d9534f; }
+.bg-blue { background-color: #5bc0de; }
+
+.anki-stats-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    margin-top: 20px;
+    font-size: 1.1em;
+}
+
+.anki-stats-legend .dot {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
